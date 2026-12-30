@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>L²F / Lab // Missão Computação</title>
+  <meta
+    name="description"
+    content="Laboratório gamificado da L²F / Sys para aprender Computação e Programação jogando juntos."
+  />
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+  <link rel="manifest" href="../site.webmanifest" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="../styles.css" />
+  <script src="../theme.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="../" class="brand">
+        <svg width="24" height="18" viewBox="0 0 24 18" fill="none" aria-hidden="true">
+          <rect class="brand-bar-top" x="9" y="1.5" width="13" height="3.5"/>
+          <rect x="2" y="7.25" width="16" height="3.5" fill="#38BDF8"/>
+          <rect class="brand-bar-forest" x="2" y="13" width="10" height="3.5"/>
+        </svg>
+        <span>L²F<span class="brand-slash">/</span>Lab</span>
+      </a>
+      <nav class="nav" aria-label="Navegação do Laboratório">
+        <a href="../">Home</a>
+        <a href="../hub/">Hub</a>
+        <button type="button" id="sound-toggle" class="theme-toggle" aria-pressed="true">[SOM: ON]</button>
+        <button type="button" id="theme-toggle" class="theme-toggle" aria-pressed="false">[TEMA: DARK]</button>
+      </nav>
+    </div>
+  </header>
+
+  <div class="status-strip">
+    <div class="container status-strip-inner">
+      <span class="status-item">
+        <span class="dot" aria-hidden="true"></span>
+        MODO MISSÃO · JOGANDO JUNTOS
+      </span>
+      <span class="status-item">ROBÔ + LÂMPADAS 0/1 + PIXEL ART + LÓGICA</span>
+    </div>
+  </div>
+
+  <main class="section" style="border-bottom: none;">
+    <div class="container">
+      <div class="kids-toolbar">
+        <div>
+          <p class="section-tag">MISSÃO L²F // COMPUTAÇÃO PARA JOVENS EXPLORADORES</p>
+          <h1 class="section-title">Central de Missões</h1>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center;">
+          <input
+            type="text"
+            id="player-name"
+            class="player-input"
+            placeholder="Nome do Explorador"
+            aria-label="Nome do Explorador"
+            maxlength="24"
+          />
+          <button type="button" id="reset-progress" class="btn btn-secondary" style="padding: 8px 14px;">
+            Recomeçar
+          </button>
+        </div>
+      </div>
+
+      <!-- HUD -->
+      <section class="hud-bar" aria-label="Painel do Explorador">
+        <div class="hud-cell">
+          <span class="hud-label">Patente</span>
+          <span class="hud-value" id="hud-level">LVL 01 // APRENDIZ</span>
+        </div>
+        <div class="hud-cell">
+          <span class="hud-label">Estrelas (XP)</span>
+          <span class="hud-value" id="hud-xp">0 ★</span>
+        </div>
+        <div class="hud-cell">
+          <span class="hud-label">Fases do Robô</span>
+          <span class="hud-value" id="hud-robot">0 / 3</span>
+        </div>
+        <div class="hud-cell">
+          <span class="hud-label">Desafios</span>
+          <span class="hud-value" id="hud-quiz">0 / 4</span>
+        </div>
+      </section>
+
+      <div class="xp-track" aria-label="Barra de progresso">
+        <div class="xp-fill" id="xp-fill"></div>
+      </div>
+
+      <!-- Álbum de Medalhas -->
+      <section class="badges-grid" id="badges-grid" aria-label="Álbum de Medalhas"></section>
+
+      <!-- Jogos Principais: Robô + Lâmpadas/Pixel -->
+      <div class="kids-grid-2">
+        <!-- Jogo 1: Programe o Robô -->
+        <section class="lab-sandbox" style="margin-bottom: 0;" aria-label="Programe o Robô">
+          <div class="section-header" style="margin-bottom: 8px;">
+            <div>
+              <p class="section-tag">JOGO 01 // ALGORITMOS</p>
+              <h2 class="card-title" id="robot-level-title">Fase 1: Leve o 🤖 até a ⭐</h2>
+            </div>
+          </div>
+          <p class="card-body">Monte os passos na ordem certa e aperte <strong>EXECUTAR</strong>!</p>
+
+          <div class="robot-board" id="robot-board"></div>
+
+          <div class="cmd-pad">
+            <button type="button" class="cmd-btn" data-dir="U">⬆️ Cima</button>
+            <button type="button" class="cmd-btn" data-dir="D">⬇️ Baixo</button>
+            <button type="button" class="cmd-btn" data-dir="L">⬅️ Esq</button>
+            <button type="button" class="cmd-btn" data-dir="R">➡️ Dir</button>
+          </div>
+
+          <div class="queue-box" id="robot-queue" aria-label="Fila de comandos">
+            <span style="color: var(--text-muted); font-size: 0.78rem;">Clique nas setas acima...</span>
+          </div>
+
+          <div style="display: flex; flex-wrap: wrap; gap: 8px; justify-content: center;">
+            <button type="button" id="robot-run" class="btn btn-primary" style="padding: 10px 16px;">▶ Executar</button>
+            <button type="button" id="robot-clear" class="btn btn-secondary" style="padding: 10px 14px;">Limpar</button>
+            <button type="button" id="robot-next" class="btn btn-secondary" style="padding: 10px 14px; display: none;">Próxima Fase &rarr;</button>
+          </div>
+
+          <div id="robot-feedback" class="mission-feedback" style="display: none;"></div>
+        </section>
+
+        <!-- Jogo 2: Lâmpadas Secretas (4 bits) + Pixel Art -->
+        <section class="lab-sandbox" style="margin-bottom: 0;" aria-label="Lâmpadas 0 e 1 e Pixel Art">
+          <div class="section-header" style="margin-bottom: 8px;">
+            <div>
+              <p class="section-tag">JOGO 02 // CÓDIGO 0 E 1</p>
+              <h2 class="card-title">Lâmpadas Secretas do Computador</h2>
+            </div>
+            <button type="button" id="new-lamp-target" class="btn btn-primary" style="padding: 6px 12px;">
+              Novo Número
+            </button>
+          </div>
+          <p class="card-body" id="lamp-prompt">
+            Acenda as lâmpadas certas para somar o número alvo!
+          </p>
+
+          <div class="lamp-grid" id="lamp-grid"></div>
+
+          <div class="sandbox-readout" style="margin-bottom: 20px;">
+            <span>SOMA ATUAL: <strong id="lamp-sum">0</strong></span>
+            <span>CÓDIGO: <strong id="lamp-bin">0000</strong></span>
+          </div>
+
+          <div style="border-top: 1px solid var(--border-subtle); padding-top: 16px;">
+            <p class="section-tag">EXTRA // DESENHE COM PIXELS (0 = APAGADO, 1 = ACESO)</p>
+            <div class="pixel-grid" id="pixel-grid"></div>
+            <div style="display: flex; justify-content: center; gap: 8px;">
+              <button type="button" id="pixel-smile" class="btn btn-secondary" style="padding: 6px 12px;">Carinha 😊</button>
+              <button type="button" id="pixel-clear" class="btn btn-secondary" style="padding: 6px 12px;">Apagar Tudo</button>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Jogo 3: Caça-Padrões e Lógica -->
+      <section aria-label="Desafios de Lógica">
+        <div class="section-header" style="margin-bottom: 18px;">
+          <div>
+            <p class="section-tag">JOGO 03 // DETETIVE DA LÓGICA</p>
+            <h2 class="section-title">Desafios Rápidos (+50 ★ cada)</h2>
+          </div>
+        </div>
+        <div id="missions-container" class="grid-2"></div>
+      </section>
+
+      <!-- Cartão de Conquistas para Compartilhar -->
+      <section class="share-box" aria-label="Compartilhar Conquistas">
+        <div>
+          <p class="section-tag">COMPARTILHAR CONQUISTA</p>
+          <h2 class="card-title" id="share-summary">Resumo pronto para comemorar juntos!</h2>
+          <p class="card-body" id="share-preview" style="margin-top: 6px;"></p>
+        </div>
+        <button type="button" id="copy-share" class="btn btn-primary">Copiar Resumo 🏆</button>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>L²F / Lab // APRENDIZADO GAMIFICADO</span>
+      <span>PROGRESSO SALVO NESTE DISPOSITIVO</span>
+    </div>
+  </footer>
+
+  <script src="./lab.js"></script>
+</body>
+</html>

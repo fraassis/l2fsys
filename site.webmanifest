@@ -1,0 +1,14 @@
+{
+  "name": "L²F / Sys",
+  "short_name": "L²F/Sys",
+  "icons": [
+    {
+      "src": "./favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ],
+  "theme_color": "#0A0D12",
+  "background_color": "#0A0D12",
+  "display": "standalone"
+}

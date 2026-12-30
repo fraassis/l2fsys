@@ -1,0 +1,20 @@
+:root {
+  /* Marca L²F / Sys */
+  --l2f-navy: #0B1B3D;
+  --l2f-sky: #38BDF8;
+  --l2f-forest: #14532D;
+
+  /* Superfícies Dark (Control Room) */
+  --bg-base: #0A0D12;
+  --bg-surface: #11161F;
+  --bg-elevated: #1B2330;
+  --border-subtle: #1E2736;
+  --border-strong: #2C384C;
+
+  /* Tipografia */
+  --font-sans: 'Archivo', 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Forma: cantos retos */
+  --radius: 0px;
+}

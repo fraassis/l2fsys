@@ -1,0 +1,18 @@
+# Headers globais de seguranca - Cloudflare Pages
+/*
+  X-Frame-Options: DENY
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+
+# Evitar indexacao da zona privada (/hub/)
+/hub/*
+  X-Robots-Tag: noindex, nofollow
+  Cache-Control: no-store
+
+# Evitar indexacao dos arquivos de marca e referencia (/brand/ e /Design/)
+/brand/*
+  X-Robots-Tag: noindex, nofollow
+
+/Design/*
+  X-Robots-Tag: noindex, nofollow

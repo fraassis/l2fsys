@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Hub Privado // L²F / Sys</title>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+  <link rel="manifest" href="../site.webmanifest" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="../styles.css" />
+  <script src="../theme.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="../" class="brand">
+        <svg width="24" height="18" viewBox="0 0 24 18" fill="none" aria-hidden="true">
+          <rect class="brand-bar-top" x="9" y="1.5" width="13" height="3.5"/>
+          <rect x="2" y="7.25" width="16" height="3.5" fill="#38BDF8"/>
+          <rect class="brand-bar-forest" x="2" y="13" width="10" height="3.5"/>
+        </svg>
+        <span>L²F<span class="brand-slash">/</span>Sys // HUB PRIVADO</span>
+      </a>
+      <nav class="nav" aria-label="Navegação do Hub">
+        <a href="../lab/">Lab</a>
+        <button type="button" id="theme-toggle" class="theme-toggle" aria-pressed="false">[TEMA: DARK]</button>
+        <a href="../" class="nav-private">&larr; Voltar à Home</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="status-strip">
+    <div class="container status-strip-inner">
+      <span class="status-item">
+        <span class="dot dot--warn" aria-hidden="true"></span>
+        ZONA RESTRITA · PROTEGER COM CLOUDFLARE ACCESS
+      </span>
+      <span class="status-item">NOINDEX / NOFOLLOW ATIVO</span>
+    </div>
+  </div>
+
+  <main class="section" style="border-bottom: none;">
+    <div class="container">
+      <div class="hub-banner">
+        <span>
+          <strong>AVISO DE CONFIGURAÇÃO:</strong> Antes de publicar, crie uma regra no
+          <strong>Cloudflare Zero Trust &rarr; Access</strong> exigindo seu e-mail para acessar
+          <code>seudominio.com.br/hub/*</code>.
+        </span>
+        <span>ISOLAMENTO: 100%</span>
+      </div>
+
+      <div class="section-header">
+        <div>
+          <p class="section-tag">ACESSO RÁPIDO // PROJETOS &amp; AMBIENTES</p>
+          <h1 class="section-title">Central de Atalhos Privados</h1>
+        </div>
+        <p class="section-desc">
+          Substitua os URLs de exemplo pelos seus subdomínios reais após configurar o domínio na
+          Cloudflare.
+        </p>
+      </div>
+
+      <div class="grid-2">
+        <article class="card">
+          <span class="card-code">ENV_01 // PORTAL DEDICADO</span>
+          <h2 class="card-title">Portal Corporativo (Subdomínio Isolado)</h2>
+          <p class="card-body">
+            Ambiente operacional servido via túnel exclusivo com autenticação própria e 2FA.
+          </p>
+          <div class="hub-link-row">
+            <span>https://portal.seudominio.com.br</span>
+            <a href="https://portal.seudominio.com.br" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" style="padding: 6px 12px;">
+              Abrir &rarr;
+            </a>
+          </div>
+        </article>
+
+        <article class="card">
+          <span class="card-code">ENV_02 // INFRAESTRUTURA</span>
+          <h2 class="card-title">Painel Cloudflare &amp; Zero Trust</h2>
+          <p class="card-body">
+            Gerenciamento de DNS, Cloudflare Pages, túneis ativos e políticas de acesso do
+            domínio principal.
+          </p>
+          <div class="hub-link-row">
+            <span>dash.cloudflare.com</span>
+            <a href="https://dash.cloudflare.com/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" style="padding: 6px 12px;">
+              Abrir &rarr;
+            </a>
+          </div>
+        </article>
+
+        <article class="card">
+          <span class="card-code">ENV_03 // CÓDIGO</span>
+          <h2 class="card-title">Repositórios Privados</h2>
+          <p class="card-body">
+            Acesso rápido aos repositórios privados de automação, scripts e projetos pessoais.
+          </p>
+          <div class="hub-link-row">
+            <span>github.com</span>
+            <a href="https://github.com/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" style="padding: 6px 12px;">
+              Abrir &rarr;
+            </a>
+          </div>
+        </article>
+
+        <article class="card">
+          <span class="card-code">ENV_04 // LABORATÓRIO PESSOAL</span>
+          <h2 class="card-title">L²F / Lab — Computação &amp; Programação</h2>
+          <p class="card-body">
+            Espaço gamificado de estudos com missões práticas, simulador de bits e desafios de
+            lógica, SQL e arquitetura web.
+          </p>
+          <div class="hub-link-row">
+            <span>/lab/</span>
+            <a href="../lab/" class="btn btn-secondary" style="padding: 6px 12px;">
+              Abrir &rarr;
+            </a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>L²F / Sys // HUB PRIVADO</span>
+      <span>USO PESSOAL</span>
+    </div>
+  </footer>
+</body>
+</html>

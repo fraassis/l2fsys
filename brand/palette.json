@@ -1,0 +1,24 @@
+{
+  "brand": {
+    "navy": "#0B1B3D",
+    "sky": "#38BDF8",
+    "forest": "#14532D"
+  },
+  "dark_ui": {
+    "bg_base": "#0A0D12",
+    "bg_surface": "#11161F",
+    "bg_elevated": "#1B2330",
+    "border_subtle": "#1E2736",
+    "border_strong": "#2C384C",
+    "text_primary": "#E8EEF5",
+    "text_secondary": "#9AA8BC",
+    "text_muted": "#64748B"
+  },
+  "light_docs": {
+    "surface": "#F1F5F9",
+    "white": "#FFFFFF",
+    "text": "#0F172A",
+    "muted": "#475569",
+    "border": "#CBD5E1"
+  }
+}
